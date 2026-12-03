@@ -32,7 +32,7 @@ export function ErrorTrend({ days }: { days: Day[] }) {
   }
 
   return (
-    <Card role="region" aria-labelledby="trend-heading" className="gap-4">
+    <Card role="region" aria-labelledby="trend-heading" className="panel gap-4 py-4 sm:py-5">
       <CardHeader className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
           <CardTitle id="trend-heading" role="heading" aria-level={2}>Daily error rate</CardTitle>
@@ -40,14 +40,14 @@ export function ErrorTrend({ days }: { days: Day[] }) {
         </div>
         {days.some(day => day.observed < day.expected) && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <span className="size-3 rounded-sm border border-amber-700 bg-amber-100" aria-hidden="true" />
+            <span className="coverage-key" aria-hidden="true" />
             Partial coverage
           </div>
         )}
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3">
-          <div className="flex h-40 -translate-y-2 flex-col justify-between text-right text-xs tabular-nums text-muted-foreground" aria-hidden="true">
+          <div className="chart-axis flex -translate-y-2 flex-col justify-between text-right text-xs tabular-nums text-muted-foreground" aria-hidden="true">
             {[1, .75, .5, .25, 0].map(share => <span key={share}>{Number((scale * share * 100).toFixed(2))}%</span>)}
           </div>
           <div className="chart-plot" role="group" aria-label="Daily error rates. Use the left and right arrow keys to change day.">
@@ -69,7 +69,7 @@ export function ErrorTrend({ days }: { days: Day[] }) {
             {[...dateIndices].map(index => <span key={days[index].date}>{shortDate(days[index].date)}</span>)}
           </div>
         </div>
-        <p className="mt-3 min-h-5 text-sm text-muted-foreground" aria-live="polite">{describe(days[selected])}</p>
+        <p className="mt-3 border-t pt-2.5 text-sm tabular-nums text-muted-foreground" aria-live="polite">{describe(days[selected])}</p>
       </CardContent>
     </Card>
   );
