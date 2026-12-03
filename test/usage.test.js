@@ -25,6 +25,8 @@ test('cleans the supplied snapshot without inventing missing observations', () =
   assert.equal(all.quality.expected, 240);
   assert.equal(all.quality.missingLatency, 2);
   assert.equal(all.quality.missingCost, 1);
+  assert.deepEqual(all.daily.find(day => day.date === '2026-10-19').missingServices, ['web-gateway']);
+  assert.deepEqual(all.daily.find(day => day.date === '2026-10-20').missingServices, []);
   assert.equal(all.services.find(item => item.name === 'web-gateway').comparison, null);
   assert.equal(all.watch.name, 'search');
 });
@@ -41,5 +43,6 @@ test('filters inclusively, weights error rates by traffic, and leaves gaps unfil
   assert.equal(missing.daily[0].observed, 0);
   assert.equal(missing.daily[0].expected, 1);
   assert.equal(missing.daily[0].errorRate, null);
+  assert.deepEqual(missing.daily[0].missingServices, ['web-gateway']);
   assert.throws(() => buildDashboard(usage, { from: '2026-10-31', to: '2026-10-20' }), RangeError);
 });

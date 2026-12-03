@@ -152,7 +152,14 @@ export function buildDashboard(usage, { service = '', from, to, q = '' } = {}) {
   const daily = Array.from({ length: dayCount }, (_, index) => {
     const date = shift(from, index);
     const sample = rows.filter(row => row.date === date);
-    return { date, ...totals(sample), observed: sample.length, expected: expectedPerDay };
+    const observedByService = new Map();
+    for (const row of sample) {
+      observedByService.set(row.service, (observedByService.get(row.service) ?? 0) + 1);
+    }
+    const missingServices = matched
+      .filter(item => (observedByService.get(item.name) ?? 0) < item.regions.length)
+      .map(item => item.name);
+    return { date, ...totals(sample), observed: sample.length, expected: expectedPerDay, missingServices };
   });
 
   return {

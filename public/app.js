@@ -66,7 +66,8 @@ function renderTrend(daily) {
   plot.setAttribute('aria-label', 'Daily error rates. Use the left and right arrow keys to change day.');
   const description = day => {
     const coverage = day.observed < day.expected
-      ? ` · ${day.observed} of ${day.expected} service-region records` : '';
+      ? ` · ${day.observed} of ${day.expected} service-region records · Missing data for ${day.missingServices.join(', ')}`
+      : '';
     if (day.errorRate === null) {
       const reason = day.observed ? 'No requests recorded' : 'No data recorded';
       return `${shortDate(day.date)} · ${reason}${coverage}`;
@@ -169,7 +170,7 @@ function render(data) {
   renderWatch(data);
   renderTrend(daily);
   renderServices(services, watch);
-  get('trend').hidden = empty;
+  get('trend').hidden = quality.expected === 0;
   get('services').hidden = !services.length;
   setText('data-summary', `Data coverage · ${quality.observed} of ${quality.expected} records`);
   const duplicateWord = quality.duplicates === 1 ? 'duplicate' : 'duplicates';
