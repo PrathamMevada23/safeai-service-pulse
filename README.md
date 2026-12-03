@@ -10,7 +10,7 @@ With Node.js 20 or later, run this from the repository root.
 npm start
 ```
 
-Open [http://127.0.0.1:3000](http://127.0.0.1:3000). No dependency install, credentials, or network access is needed. Set `PORT` to override the default.
+Keep the command running and open [http://127.0.0.1:3000](http://127.0.0.1:3000). The browser needs this local server to reach the API. No dependency install, credentials, or internet access is needed. Set `PORT` to override the default.
 
 Run the two data-handling tests with `npm test`.
 
