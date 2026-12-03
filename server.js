@@ -1,14 +1,10 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { prepareUsage, buildDashboard } from './usage.js';
+import { loadWebAssets } from './web-assets.js';
 
 const usage = prepareUsage(JSON.parse(await readFile(new URL('./service-usage.json', import.meta.url))));
-const assets = new Map(await Promise.all([
-  ['/', 'index.html', 'text/html'],
-  ['/app.js', 'app.js', 'text/javascript'],
-  ['/style.css', 'style.css', 'text/css'],
-].map(async ([route, filename, type]) =>
-  [route, { type, body: await readFile(new URL(`./public/${filename}`, import.meta.url)) }])));
+const assets = await loadWebAssets();
 
 function send(response, status, type, body) {
   response.writeHead(status, { 'Content-Type': `${type}; charset=utf-8` });

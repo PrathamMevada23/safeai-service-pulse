@@ -2,15 +2,17 @@
 
 A morning dashboard for a service operations lead. The supplied October 2026 snapshot opens on all eight services. Start with the reliability alert, then filter the chart and service table to find where to investigate.
 
+[Open the hosted demo](https://pratham-safeai-service-pulse.movinggrackle64.chatgpt.site/).
+
 ## Run
 
-With Node.js 20 or later, run this from the repository root.
+With Node.js 20.19 or later on the 20.x line, or 22.12 or later, run this from the repository root.
 
 ```sh
 npm start
 ```
 
-Keep the command running and open [http://127.0.0.1:3000](http://127.0.0.1:3000). The browser needs this local server to reach the API. No dependency install, credentials, or internet access is needed. Set `PORT` to override the default.
+Keep the command running and open [http://127.0.0.1:3000](http://127.0.0.1:3000). On the first run, the command installs dependencies from the lockfile and builds the frontend. Set `PORT` to override the default.
 
 Run the two data-handling tests with `npm test`.
 
@@ -42,7 +44,7 @@ Example — `/api/usage?service=search&from=2026-10-24&to=2026-10-30`.
 
 - `server.js` serves the API and browser files with Node's built-in HTTP server.
 - `usage.js` owns normalization, aggregation, coverage, and alert logic.
-- `public/` contains the page, styles, and filter interactions.
+- `src/` contains the React and TypeScript dashboard, styled with Tailwind CSS and shadcn/ui components. Vite builds the browser assets.
 
 ## One thing I'd change
 
