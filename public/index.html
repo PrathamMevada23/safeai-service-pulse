@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b26">
+  <meta name="description" content="A daily operations dashboard for service traffic, reliability, and spend.">
+  <title>Service Pulse · Operations overview</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Service Pulse</div>
+      <span id="data-window" class="snapshot"></span>
+    </div>
+  </header>
+
+  <main id="main" class="layout">
+    <div class="intro">
+      <h1>Operations overview</h1>
+      <p>Check service reliability, traffic, and spend across the reporting window.</p>
+    </div>
+
+    <form id="filters" class="panel filters">
+      <label>Service
+        <select name="service" disabled><option value="">All services</option></select>
+      </label>
+      <label>Search
+        <input name="q" type="search" placeholder="Name or region" maxlength="80" disabled>
+      </label>
+      <label>From <input name="from" type="date" required disabled></label>
+      <label>To <input name="to" type="date" required disabled></label>
+      <button type="submit" class="primary" disabled>Apply filters</button>
+      <button type="reset" class="quiet" disabled>Reset</button>
+    </form>
+
+    <p id="feedback" class="feedback" role="status">Loading usage data…</p>
+
+    <div id="dashboard" hidden>
+      <aside id="watch" class="watch" aria-labelledby="watch-title" hidden>
+        <span class="watch-icon" aria-hidden="true">!</span>
+        <div>
+          <h2 id="watch-title"></h2>
+          <p id="watch-detail"></p>
+        </div>
+        <button id="watch-action" type="button" class="watch-button">View service</button>
+      </aside>
+
+      <section class="metrics" aria-label="Usage summary">
+        <article class="panel metric">
+          <h2>Total requests</h2>
+          <strong id="requests">—</strong>
+          <p id="coverage"></p>
+        </article>
+        <article class="panel metric">
+          <h2>Error rate</h2>
+          <strong id="error-rate">—</strong>
+          <p id="errors"></p>
+        </article>
+        <article class="panel metric">
+          <h2>Recorded spend</h2>
+          <strong id="spend">—</strong>
+          <p id="spend-coverage"></p>
+        </article>
+      </section>
+
+      <section class="panel section" id="trend" aria-labelledby="trend-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="trend-heading">Daily error rate</h2>
+            <p>Failed requests as a share of observed traffic.</p>
+          </div>
+          <div id="chart-legend" class="legend" hidden><i aria-hidden="true"></i> Partial coverage</div>
+        </div>
+        <div id="chart" class="chart"></div>
+        <p id="day-detail" class="day-detail" aria-live="polite"></p>
+      </section>
+
+      <section class="panel section service-section" id="services" aria-labelledby="services-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="services-heading">Service breakdown</h2>
+            <p>Ordered by failed requests. The 7-day change compares the final seven days with the seven before them.</p>
+          </div>
+        </div>
+        <div class="table-scroll" role="region" aria-label="Service breakdown table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Service / region</th>
+                <th scope="col">Requests</th>
+                <th scope="col">Failed</th>
+                <th scope="col">Error rate</th>
+                <th scope="col">7-day change</th>
+                <th scope="col">Median daily p95</th>
+                <th scope="col">Spend</th>
+              </tr>
+            </thead>
+            <tbody id="service-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <details class="data-note">
+        <summary id="data-summary">Data coverage</summary>
+        <p id="data-detail"></p>
+      </details>
+    </div>
+  </main>
+</body>
+</html>
