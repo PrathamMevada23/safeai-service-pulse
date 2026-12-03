@@ -12,7 +12,7 @@ With Node.js 20.19 or later on the 20.x line, or 22.12 or later, run this from t
 npm start
 ```
 
-Keep the command running and open [http://127.0.0.1:3000](http://127.0.0.1:3000). On the first run, the command installs dependencies from the lockfile and builds the frontend. Set `PORT` to override the default.
+Keep the command running and open [http://127.0.0.1:3000](http://127.0.0.1:3000). On the first run, the command installs the locked dependencies from the npm registry and builds the frontend. Set `PORT` to override the default.
 
 Run the two data-handling tests with `npm test`.
 
@@ -20,7 +20,7 @@ Run the two data-handling tests with `npm test`.
 
 - **Total requests** gives the scale of traffic and shows how many service-region records were present.
 - **Error rate** divides total failed requests by total requests in the filtered window. The service table starts with the largest number of failures to show where the impact is concentrated.
-- **Recorded spend** sums available non-negative costs in USD. The card shows when cost values are unavailable.
+- **Recorded spend** sums available non-negative costs in USD. The summary shows when cost values are unavailable.
 
 The alert shows the service with the largest rise of at least **0.50 percentage points** between the final seven days of the selected range and the seven days before them. Both periods must have coverage for every expected service-region day and must contain traffic. In the supplied snapshot, **search** rose from **0.84% to 2.70% (+1.85 pp)**. Select **View service** to inspect its daily trend.
 
@@ -32,7 +32,7 @@ The source JSON is unchanged. The dashboard uses **239 of 240 expected service-r
 | --- | --- |
 | Repeated `payments-api` row on October 12 | Count the identical observation once. |
 | Conflicting `Payments-API` and `payments-api` rows on October 19 | Trim and lowercase service names. When two rows share a date, service, and region, prefer the unique row with canonical spelling. If equally preferred rows still disagree, omit the observation. The October 19 decision is an assumption about which row belongs to payments. |
-| Missing `web-gateway` row on October 19 | Show partial coverage in the all-service chart and a gap in the service view. Suppress that service's weekly comparison when the gap falls in either week. |
+| Missing `web-gateway` row on October 19 | Select the amber bar in the daily chart to see **7 of 8 records** and the missing service by name. The service view shows a gap and omits the weekly comparison when the gap falls in either week. |
 | Two missing p95 values | Keep their traffic and cost. The table reports the median of the available daily p95 values, a summary of daily measurements. |
 | Negative `search` cost on October 9 | Treat it as unknown because the file gives no way to distinguish a credit from a bad value. Keep the row's traffic and latency. |
 
